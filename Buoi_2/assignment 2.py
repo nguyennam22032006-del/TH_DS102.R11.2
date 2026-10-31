@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from data_preprocessing import load_data
-from evaluation import danh_gia
+from evaluation import evaluate
 
 
 class SoftmaxRegression:
@@ -56,7 +56,7 @@ def main():
     model = SoftmaxRegression()
     model.fit(X_train, Y_train)
 
-    danh_gia(y_test, model.predict_label(X_test), ["Thap", "Trung binh", "Cao"])
+    evaluate(y_test, model.predict_label(X_test), average="macro")
 
     epochs = np.arange(1, len(model.losses) + 1)
     plt.figure(figsize=(7, 4))

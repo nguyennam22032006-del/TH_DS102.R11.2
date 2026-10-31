@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from data_preprocessing import load_data
-from evaluation import danh_gia
+from evaluation import evaluate
 
 
 class LogisticRegression:
@@ -52,7 +52,7 @@ def main():
     model = LogisticRegression()
     model.fit(X_train, y_train)
 
-    danh_gia(y_test, model.predict_label(X_test), ["Duoi 50%", "Tu 50%"])
+    evaluate(y_test, model.predict_label(X_test))
 
     epochs = np.arange(1, len(model.losses) + 1)
     plt.plot(epochs, model.losses, label="Train")

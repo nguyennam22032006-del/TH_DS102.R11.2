@@ -1,18 +1,18 @@
 from sklearn.linear_model import LogisticRegression
 from data_preprocessing import load_data
-from evaluation import danh_gia
+from evaluation import evaluate
 
 
 def main():
     d = load_data()
     tasks = [
-        ("LOGISTIC", "yb", ["Duoi 50%", "Tu 50%"]),
-        ("SOFTMAX", "ym", ["Thap", "Trung binh", "Cao"]),
+        ("LOGISTIC", "yb", "binary"),
+        ("SOFTMAX", "ym", "macro"),
     ]
-    for title, key, names in tasks:
+    for title, key, average in tasks:
         model = LogisticRegression(max_iter=2000).fit(d["X_train"], d[f"{key}_train"])
         print(f" {title} SCIKIT-LEARN")
-        danh_gia(d[f"{key}_test"], model.predict(d["X_test"]), names)
+        evaluate(d[f"{key}_test"], model.predict(d["X_test"]), average=average)
 
 
 if __name__ == "__main__":

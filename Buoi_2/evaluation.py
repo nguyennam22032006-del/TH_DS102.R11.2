@@ -1,27 +1,11 @@
-import numpy as np
-from sklearn.metrics import classification_report
+from sklearn.metrics import precision_score, recall_score, f1_score
 
 
-def tinh_chi_so(y_that, y_du_doan, so_lop):
-    chi_so = []
-    for lop in range(so_lop):
-        TP = np.sum((y_that == lop) & (y_du_doan == lop))
-        FP = np.sum((y_that != lop) & (y_du_doan == lop))
-        FN = np.sum((y_that == lop) & (y_du_doan != lop))
+def evaluate(y, y_hat, average="binary") -> None:
+    precision = precision_score(y, y_hat, average=average, zero_division=0)
+    recall = recall_score(y, y_hat, average=average, zero_division=0)
+    f1 = f1_score(y, y_hat, average=average, zero_division=0)
 
-        precision = TP / (TP + FP) if TP + FP > 0 else 0.0
-        recall = TP / (TP + FN) if TP + FN > 0 else 0.0
-        denominator = 2 * TP + FP + FN
-        f1 = 2 * TP / denominator if denominator > 0 else 0.0
-        chi_so.append([precision, recall, f1])
-    return np.array(chi_so)
-
-
-def danh_gia(y_that, y_du_doan, ten_lop):
-    chi_so = tinh_chi_so(y_that, y_du_doan, len(ten_lop))
-    print(f"{'Lớp':<16} {'Precision':>10} {'Recall':>10} {'F1':>10}")
-    for ten, (p, r, f) in zip(ten_lop, chi_so):
-        print(f"{ten:<16} {p:10.4f} {r:10.4f} {f:10.4f}")
-    p, r, f = chi_so.mean(axis=0)
-    print(f"{'Macro':<16} {p:10.4f} {r:10.4f} {f:10.4f}")
-
+    print(f"Precision: {precision:.4f}")
+    print(f"Recall: {recall:.4f}")
+    print(f"F1: {f1:.4f}")
