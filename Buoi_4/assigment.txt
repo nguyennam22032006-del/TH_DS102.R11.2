@@ -1,0 +1,9 @@
+Bài tập 3
+- Sử dụng NumPy để cài đặt mô hình SVM biên mềm (soft-margin SVM).
+- Đổi kích thước ảnh trong bộ dữ liệu ảnh X-quang ngực (viêm phổi) thành \(512 \times 512\) pixel, sau đó huấn luyện mô hình bằng phương pháp hạ gradient ngẫu nhiên (SGD).
+- Đánh giá mô hình bằng các chỉ số Precision, Recall và F1.
+Bài tập 4
+- Cài đặt mô hình SVM bằng một thư viện học máy, chẳng hạn như sklearn hoặc sktorch.
+- Đổi kích thước ảnh trong bộ dữ liệu ảnh X-quang ngực (viêm phổi) thành \(512 \times 512\) pixel, sau đó dùng bộ dữ liệu này để huấn luyện mô hình.
+- Đánh giá mô hình bằng các chỉ số Precision, Recall và F1.
+- So sánh kết quả của mô hình SVM dùng thư viện với kết quả của mô hình SVM tự cài đặt bằng NumPy ở Bài tập 3.
