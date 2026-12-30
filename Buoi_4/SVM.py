@@ -18,8 +18,8 @@ class SVM:
         self.b = 0
         self.input_scale = np.float32(4.0 / (255 * np.sqrt(d)) if X.dtype == np.uint8 else 1.0)
         rng = np.random.default_rng(42)
-        for epoch in range(self.epochs):
-            lr = self.learning_rates / np.sqrt(epoch + 1)
+        lr = self.learning_rates
+        for _ in range(self.epochs):
             for i in rng.permutation(N):
                 x_i = X[i].astype(np.float32) * self.input_scale
                 a_i = y[i]
