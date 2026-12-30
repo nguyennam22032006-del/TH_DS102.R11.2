@@ -16,7 +16,6 @@ class SVM:
             raise ValueError("Training data is empty")
         self.W = np.zeros(d, dtype=np.float32)
         self.b = 0
-        # Scale image pixels one row at a time to keep the dataset in uint8.
         self.input_scale = np.float32(4.0 / (255 * np.sqrt(d)) if X.dtype == np.uint8 else 1.0)
         rng = np.random.default_rng(42)
         for epoch in range(self.epochs):

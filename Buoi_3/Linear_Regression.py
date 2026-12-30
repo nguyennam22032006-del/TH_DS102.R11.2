@@ -8,7 +8,6 @@ class LinearRegression:
             X: (N,D)
             y: (N,)
         '''
-        # Add the intercept and solve without inverting X.T @ X.
         X_bias = np.column_stack((np.ones(len(X)), X))
         self._W = np.linalg.lstsq(X_bias, y, rcond=None)[0]
 
@@ -27,7 +26,6 @@ class LinearRegression:
         return ori_y
 
     def evaluate(self, y: np.ndarray, y_hat: np.ndarray):
-        # Inputs are already in the original units; do not exponentiate them.
         y = np.asarray(y, dtype=float)
         y_hat = np.asarray(y_hat, dtype=float)
         if y.shape != y_hat.shape:
